@@ -1,4 +1,4 @@
-import type { Context, FetchHandler } from '@luckylillia-dev/plugin-sdk'
+import type { Context } from '@luckylillia-dev/plugin-sdk'
 
 export const name = 'satori-onebot11'
 export const inject = ['satori', 'onebot']
@@ -9,16 +9,6 @@ interface OneBotAction {
 }
 interface OneBotAdapter {
   readonly actionMap: ReadonlyMap<string, OneBotAction>
-}
-
-/** `ctx.satori` of a Bot with Satori internal routes. SDK releases from 1.1 type it themselves. */
-interface SatoriService {
-  internal(name: string, handler: FetchHandler): () => void
-}
-
-interface Services {
-  satori?: Partial<SatoriService>
-  onebot: OneBotAdapter
 }
 
 const ROUTE = 'onebot11'
@@ -36,18 +26,18 @@ async function payloadOf(request: Request, url: URL): Promise<unknown> {
 }
 
 export function apply(ctx: Context) {
-  const services = ctx as unknown as Services
-  const satori = services.satori
-  if (typeof satori?.internal !== 'function') {
+  // Bots before 9.0.11 have a Satori service without internal routes: their SDK still reports 1.0.1
+  if (typeof ctx.satori?.internal !== 'function') {
     throw new Error('当前 Bot 的 Satori 不支持插件注册内部接口，请先更新 LuckyLillia Bot')
   }
-  satori.internal(ROUTE, {
+  const onebot = () => (ctx as unknown as { onebot: OneBotAdapter }).onebot
+  ctx.satori.internal(ROUTE, {
     async fetch(request) {
       const url = new URL(request.url)
       const action = url.pathname.startsWith(PREFIX) ? decodeURIComponent(url.pathname.slice(PREFIX.length)) : ''
       if (!action || action.includes('/')) return failed(`Unsupported OB11 action: ${action}`, 404)
       // Looked up on every call: the OneBot 11 adapter can be restarted, and its actions bind to the instance that built them
-      const handler = services.onebot.actionMap.get(action)
+      const handler = onebot().actionMap.get(action)
       if (!handler) return failed(`Unsupported OB11 action: ${action}`, 404)
       let payload: unknown
       try {

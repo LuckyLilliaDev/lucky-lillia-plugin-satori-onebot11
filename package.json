@@ -35,7 +35,7 @@
     "@luckylillia-dev/plugin-sdk": "^1.0.1"
   },
   "devDependencies": {
-    "@luckylillia-dev/plugin-sdk": "npm:@luckylillia/plugin-sdk@^1.0.1",
+    "@luckylillia-dev/plugin-sdk": "^1.1.0",
     "@types/node": "^24.12.4",
     "typescript": "^7.0.2",
     "vitest": "^4.1.11"

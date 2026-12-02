@@ -1,0 +1,62 @@
+{
+  "name": "@luckylillia-dev/plugin-satori-onebot11",
+  "version": "1.0.0",
+  "description": "在 Satori 上提供 /v1/internal/onebot11/<action>，用 OneBot 11 插件执行 OneBot 11 动作",
+  "author": "LuckyLilliaDev",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/LuckyLilliaDev/lucky-lillia-plugin-satori-onebot11.git"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org"
+  },
+  "type": "module",
+  "main": "./lib/index.js",
+  "types": "./lib/index.d.ts",
+  "files": [
+    "lib"
+  ],
+  "engines": {
+    "node": ">=22.15"
+  },
+  "keywords": [
+    "luckylillia-plugin",
+    "satori",
+    "onebot"
+  ],
+  "scripts": {
+    "build": "tsc -p .",
+    "check": "tsc -p . --noEmit",
+    "test": "vitest run",
+    "prepack": "npm run build"
+  },
+  "peerDependencies": {
+    "@luckylillia-dev/plugin-sdk": "^1.0.1"
+  },
+  "devDependencies": {
+    "@luckylillia-dev/plugin-sdk": "npm:@luckylillia/plugin-sdk@^1.0.1",
+    "@types/node": "^24.12.4",
+    "typescript": "^7.0.2",
+    "vitest": "^4.1.11"
+  },
+  "llbot": {
+    "title": "Satori OneBot 11 扩展",
+    "category": "adapter",
+    "icon": "radio",
+    "description": "在 Satori 上提供旧版的 /v1/internal/onebot11/<action> 接口，动作由 OneBot 11 插件执行，不需要开启它的 HTTP 或 WebSocket 连接。",
+    "dependencies": {
+      "@luckylillia-dev/plugin-onebot11": "^1.1.0"
+    },
+    "service": {
+      "required": [
+        "satori",
+        "onebot"
+      ],
+      "labels": {
+        "satori": "Satori",
+        "onebot": "OneBot 11"
+      }
+    }
+  }
+}

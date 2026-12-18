@@ -44,7 +44,7 @@
   "llbot": {
     "title": "Satori OneBot 11 扩展",
     "category": "adapter",
-    "icon": "assets/icon.svg",
+    "icon": "assets/icon.png",
     "description": "在 Satori 上提供旧版的 /v1/internal/onebot11/<action> 接口，动作由 OneBot 11 插件执行，不需要开启它的 HTTP 或 WebSocket 连接。",
     "dependencies": {
       "@luckylillia-dev/plugin-onebot11": "^1.1.0"
